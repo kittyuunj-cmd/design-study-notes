@@ -4,80 +4,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微交互 · 精读知识库</title>
+<title>微交互 · 精读笔记 V2.0</title>
 <style>
 :root{
- --bg:#f7f6f2;--paper:#fff;--ink:#29263b;
- --muted:#716b7d;--accent:#69568e;
- --line:#e5e0eb;--soft:#eee9f5;--size:16px
+ --bg:#f7f5f0;
+ --paper:#fffefa;
+ --ink:#302e35;
+ --muted:#797480;
+ --accent:#69568e;
+ --line:#e4e0e7;
+ --soft:#eeebf3;
+ --size:17px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:var(--bg);color:var(--ink);
- font:var(--size)/1.85 system-ui,"Microsoft YaHei",sans-serif}
-body.dark{
- --bg:#201e29;--paper:#2c2937;--ink:#eeeaf5;
- --muted:#bcb3ca;--accent:#c7b5ed;
- --line:#494257;--soft:#393146
+html{scroll-behavior:auto!important;scroll-padding-top:85px}
+body{
+ margin:0;background:var(--paper);color:var(--ink);
+ font:var(--size)/1.95 "Microsoft YaHei",system-ui,sans-serif;
 }
-header{position:sticky;top:0;z-index:10;background:#29263b;
- color:white;padding:14px 24px;display:flex;align-items:center;
- gap:12px;flex-wrap:wrap}
-header strong{font-size:21px}
-header small{color:#c8b9e5;letter-spacing:2px}
-header input{margin-left:auto;flex:1;max-width:400px}
-input,button,select,textarea{font:inherit;border:1px solid var(--line);
- border-radius:7px;padding:7px 12px;background:var(--paper);
- color:var(--ink)}
-button{cursor:pointer}
+body.dark{
+ --bg:#23212b;--paper:#292631;--ink:#e9e5ef;
+ --muted:#bcb5c8;--accent:#c7b6e8;
+ --line:#474151;--soft:#383142;
+}
+header{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;gap:12px;
+ padding:14px 24px;background:var(--paper);
+ border-bottom:1px solid var(--line);
+}
+.brand{margin-right:auto;line-height:1.4}
+.brand strong{font-size:19px}
+.brand small{display:block;font-size:10px;
+ letter-spacing:2px;color:var(--muted)}
+button,input,textarea,select{
+ font:inherit;color:var(--ink);background:var(--paper);
+ border:1px solid var(--line);border-radius:5px;
+ padding:7px 12px;
+}
+button{cursor:pointer;font-size:13px}
+button:hover{background:var(--soft)}
+button:focus-visible,a:focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px
+}
+header input{width:230px;font-size:14px}
+aside{
+ position:fixed;top:70px;bottom:0;left:0;width:245px;
+ padding:24px 18px;overflow-y:auto;
+ background:var(--bg);border-right:1px solid var(--line)
+}
+aside a{
+ display:block;padding:7px 10px;font-size:14px;
+ border-radius:4px;color:var(--ink)
+}
+aside a:hover,aside a.active{background:var(--soft);color:var(--accent)}
+aside h4{font-size:11px;letter-spacing:2px;color:var(--muted);
+ margin:22px 10px 8px}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-aside{position:fixed;top:90px;bottom:0;width:245px;
- overflow:auto;padding:20px;border-right:1px solid var(--line)}
-aside a{display:block;padding:6px 8px;border-radius:6px}
-aside a:hover{background:var(--soft)}
-aside p,.eyebrow{font-size:12px;letter-spacing:2px;
- color:var(--muted);font-weight:700}
-main{margin-left:245px;max-width:1300px;padding:35px 5vw 80px}
-section{margin-bottom:40px}
-h1{font-size:2.3em;line-height:1.3}
-h2{font-size:1.5em;border-bottom:1px solid var(--line);
- padding-bottom:10px}
-h3{font-size:1.15em}
-.hero,.panel,article,details{background:var(--paper);
- border:1px solid var(--line);border-radius:12px;
- padding:22px;margin:12px 0}
-.hero{border-top:5px solid var(--accent)}
-.meta{color:var(--muted);font-size:.85em}
-.tag{display:inline-block;background:var(--soft);
- color:var(--accent);padding:2px 9px;border-radius:20px;margin:3px}
-blockquote{margin:12px 0;padding:8px 16px;
- border-left:3px solid var(--accent);background:var(--soft)}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;text-align:left;
+main{margin-left:245px;padding:45px 6vw 100px}
+.reader{max-width:850px;margin:auto}
+section{margin-bottom:48px}
+[hidden]{display:none!important}
+h1{font-size:2.15em;line-height:1.4;margin:12px 0}
+h2{font-size:1.5em;line-height:1.5;
+ margin:45px 0 20px;padding-bottom:10px;
+ border-bottom:1px solid var(--line)}
+h3{font-size:1.18em;margin:28px 0 10px}
+h4{font-size:1em}
+p{margin:10px 0 16px}
+li{margin:6px 0}
+.meta{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:11px;letter-spacing:2px;
+ color:var(--accent);font-weight:bold}
+.lead{font-size:1.08em;color:var(--muted)}
+blockquote{
+ margin:22px 0;padding:10px 20px;
+ border-left:3px solid var(--accent);
+ background:var(--bg)
+}
+.knowledge{padding:12px 0 26px;border-bottom:1px solid var(--line)}
+.knowledge:last-child{border-bottom:0}
+.knowledge h3{margin-top:10px}
+.number{color:var(--accent);font-size:.8em;margin-right:8px}
+.case{
+ background:var(--bg);padding:16px 20px;margin:18px 0;
+ border-left:2px solid var(--accent)
+}
+.case h4{margin:0 0 10px}
+.case p:last-child{margin-bottom:0}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:.9em}
+th,td{text-align:left;padding:12px 10px;
  border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--soft)}
-.scroll{overflow:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:12px}
-summary{cursor:pointer;font-weight:650}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.progress{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+th{background:var(--bg)}
+.scroll{overflow-x:auto}
+.progress{height:4px;background:var(--line);margin:10px}
 .progress div{height:100%;background:var(--accent)}
-textarea{width:100%;min-height:160px}
-footer{color:var(--muted);font-size:13px}
-@media(max-width:760px){
- header{position:static;padding:12px}
- header input{max-width:none;width:100%;order:3}
- aside{position:static;width:auto;display:flex;gap:6px;
- overflow:auto;white-space:nowrap;padding:12px}
- aside p{display:none}
- main{margin:0;padding:16px}
+textarea{width:100%;min-height:200px;resize:vertical}
+.logic{
+ border:1px solid var(--line);padding:22px;
+ text-align:center;background:var(--bg)
+}
+.logic p{margin:4px 0}
+.logic .arrow{color:var(--accent)}
+.summary{padding:18px 22px;background:var(--bg)}
+footer{font-size:12px;color:var(--muted);
+ border-top:1px solid var(--line);padding-top:20px}
+#menu{display:none}
+@media(max-width:900px){
+ main{padding:30px 4vw 60px}
+ aside{width:210px}
+ main{margin-left:210px}
+ header input{width:150px}
+}
+@media(max-width:720px){
+ header{flex-wrap:wrap;padding:10px 14px;gap:7px}
+ header input{width:100%;order:5}
+ #menu{display:block}
+ aside{display:none;top:110px;width:240px;z-index:30;
+ box-shadow:5px 0 20px #0002}
+ aside.open{display:block}
+ main{margin-left:0;padding:24px 20px 60px}
  h1{font-size:1.8em}
- html{scroll-padding-top:12px}
+ html{scroll-padding-top:130px}
 }
 @media print{
- header,aside,button,.tools{display:none}
+ header,aside,.tools,button{display:none!important}
  main{margin:0;padding:0}
  body{background:white;color:black}
 }
@@ -85,239 +138,290 @@ footer{color:var(--muted);font-size:13px}
 </head>
 <body>
 <header>
- <div><strong>微交互 · 精读知识库</strong><br>
- <small>MICROINTERACTIONS / STUDY NOTES</small></div>
- <input id="search" type="search" placeholder="搜索知识点、案例、页码">
- <button id="theme">深浅色</button>
- <button id="font">字号</button>
+<button id="menu" aria-label="打开目录">目录</button>
+<div class="brand">
+<strong>微交互 · 精读笔记</strong>
+<small>MICROINTERACTIONS / V2.0</small>
+</div>
+<input id="search" type="search" placeholder="搜索知识点、案例、页码">
+<button id="theme">深浅色</button>
+<button id="font">字号</button>
 </header>
-<aside>
- <p>阅读导航</p>
- <a href="#home">首页 / 阅读进度</a>
- <a href="#book">书籍档案</a>
- <a href="#framework">全书知识框架</a>
- <a href="#foreword">00 唐·诺曼推荐序</a>
- <a href="#preface">作者前言</a>
- <a href="#ch1">01 设计微交互</a>
- <a href="#ch2">02 触发器</a>
- <a href="#ch3">03 规则</a>
- <a href="#ch4">04 反馈</a>
- <a href="#ch5">05 循环与模式</a>
- <a href="#ch6">06 综合实例</a>
- <a href="#appendix">附录 微交互测试</a>
- <p>知识工具</p>
- <a href="#index">知识点索引</a>
- <a href="#cases">案例研究库</a>
- <a href="#methods">设计方法库</a>
- <a href="#critical">批判性思考</a>
- <a href="#practice">实践转化</a>
- <a href="#notes">个人笔记与备份</a>
+
+<aside id="sidebar">
+<h4>阅读进度</h4>
+<div class="meta" id="progressText" style="padding:0 10px"></div>
+<div class="progress"><div id="bar"></div></div>
+<h4>全书目录</h4>
+<a href="#book">书籍档案</a>
+<a href="#framework">全书知识框架</a>
+<a href="#foreword" class="active">00 唐·诺曼推荐序</a>
+<a href="#preface">作者前言</a>
+<a href="#ch1">01 设计微交互</a>
+<a href="#ch2">02 触发器</a>
+<a href="#ch3">03 规则</a>
+<a href="#ch4">04 反馈</a>
+<a href="#ch5">05 循环与模式</a>
+<a href="#ch6">06 综合实例</a>
+<a href="#appendix">附录 微交互测试</a>
+<a href="#summary">全书总结</a>
+<h4>辅助工具</h4>
+<a href="#index">知识点索引</a>
+<a href="#favorites">我的收藏</a>
+<a href="#tasks">阅读任务</a>
+<a href="#notes">个人笔记与备份</a>
 </aside>
+
 <main>
-<section id="home" class="hero">
- <div class="eyebrow">个人设计知识库 · V1.0 · 2026.12.22</div>
- <h1>从细节理解交互设计</h1>
- <p>以原著为依据，建立可检索、可关联、可持续更新的设计知识库。</p>
- <a href="#foreword">继续阅读 → 推荐序</a>　<a href="#index">浏览知识点 →</a>
- <h3>阅读进度</h3>
- <p id="progressText" class="meta"></p>
- <div class="progress"><div id="bar"></div></div>
- <details><summary>查看阅读任务</summary><div id="tasks"></div></details>
+<div class="reader">
+
+<section id="results" hidden>
+<h2>搜索结果</h2>
+<div id="resultList"></div>
+<button id="clearSearch">返回正文</button>
 </section>
-<section id="results" class="panel" hidden></section>
-<section id="book">
- <h2>书籍档案</h2>
- <div class="panel">
- <table>
- <tr><th>书名</th><td>微交互：细节设计成就卓越产品</td></tr>
- <tr><th>英文原名</th><td>Microinteractions: Designing with Details</td></tr>
- <tr><th>作者</th><td>Dan Saffer</td></tr>
- <tr><th>译者</th><td>李松峰</td></tr>
- <tr><th>推荐序</th><td>Don Norman</td></tr>
- <tr><th>出版社</th><td>人民邮电出版社</td></tr>
- <tr><th>丛书</th><td>图灵交互设计丛书</td></tr>
- <tr><th>版本</th><td>2013年11月第1版，2017年3月第7次印刷</td></tr>
- <tr><th>ISBN</th><td>978-7-115-33161-8</td></tr>
- </table>
- <p>参考文献：塞弗. 微交互：细节设计成就卓越产品[M]. 李松峰，译. 北京：人民邮电出版社，2013.</p>
- <p class="meta">依据：纸质书封面、版权页及目录。</p>
- </div>
+
+<section id="foreword" class="page">
+<div class="eyebrow">READING NOTES / 00</div>
+<h1>唐·诺曼推荐序</h1>
+<p class="meta">原著第Ⅸ—Ⅻ页 · 2026.12.22 精读</p>
+<p class="lead">从细节理解整体产品体验，从真实用户行为发现设计机会。</p>
+
+<h2>一、章节概述</h2>
+<p>推荐序围绕一个核心问题展开：为什么看似微小的交互细节，能够决定用户对整个产品的评价？</p>
+<p>诺曼通过图片管理软件的数据损坏经历，以及汽车自动调节系统的使用体验，分别说明了糟糕的微交互如何制造挫败感，以及优秀的微交互如何降低操作成本、创造积极情绪。</p>
+<blockquote>关注细节，就是关注全局。<br>
+<span class="meta">——唐·诺曼推荐序，第Ⅸ页</span></blockquote>
+
+<h2>二、核心知识点</h2>
+<div id="knowledge"></div>
+
+<h2>三、知识逻辑架构</h2>
+<div class="logic">
+<p><strong>理解用户真实目标</strong></p>
+<p class="arrow">↓</p>
+<p>观察行为、任务步骤与操作环境</p>
+<p class="arrow">↓</p>
+<p>发现具体的交互问题与设计机会</p>
+<p class="arrow">↓</p>
+<p>触发器 · 规则 · 反馈 · 循环与模式</p>
+<p class="arrow">↓</p>
+<p>减少操作障碍，创造积极体验</p>
+<p class="arrow">↓</p>
+<p><strong>改善整体产品体验</strong></p>
+</div>
+<p class="meta">根据推荐序归纳的学习逻辑图，非原著插图。</p>
+
+<h2>四、设计方法论</h2>
+<h3>1. 从用户目标出发，而非从功能出发</h3>
+<p>不要只检查系统是否完成了技术任务，还要检查用户是否完成了自己的真实任务。</p>
+<h3>2. 从观察中发现设计机会</h3>
+<p>观察用户在哪里停顿、重复操作、犹豫、出错，以及遇到问题后如何寻找帮助。</p>
+<h3>3. 将反馈与下一步行动联系起来</h3>
+<p>当用户需要采取行动时，反馈应尽可能提供清晰、可执行的后续指引。</p>
+<h3>4. 建立设计检查清单</h3>
+<div id="checklist"></div>
+
+<h2>五、批判性思考</h2>
+<p class="meta">以下为个人理论延伸，后续结合正文继续验证。</p>
+<h3>1. 微交互等于细节设计吗？</h3>
+<p>微交互关注具体的交互行为及其运行逻辑。纯粹的装饰性细节不一定属于微交互。</p>
+<h3>2. 微交互等于交互动效吗？</h3>
+<p>不等于。动效只是可能采用的反馈手段之一，微交互还包括触发条件、行为规则和状态变化。</p>
+<h3>3. 自动化程度越高越好吗？</h3>
+<p>不一定。自动化需要建立在准确的情境判断上，同时保留必要的用户控制权。</p>
+<h3>4. 反馈越丰富越好吗？</h3>
+<p>反馈应该与用户需求和任务的重要程度相匹配。过多的动画、提示和信息同样会增加认知负担。</p>
+<h3>5. 微交互能代替核心功能吗？</h3>
+<p>不能。细节优化必须建立在合理的产品定位和核心功能之上。</p>
+
+<h2>六、设计实践转化</h2>
+<h3>案例一：定州缂丝像素游戏</h3>
+<div class="scroll">
+<table>
+<tr><th>操作场景</th><th>微交互优化方向</th></tr>
+<tr><td>错误纬线</td><td>标记错误区域，并说明违反了什么工艺规则。</td></tr>
+<tr><td>织造失败</td><td>保留正确进度，允许撤回和修正。</td></tr>
+<tr><td>完成纹样</td><td>结合缂丝工艺特征设计完成反馈。</td></tr>
+<tr><td>新手学习</td><td>在需要帮助的步骤提供适时引导。</td></tr>
+</table>
+</div>
+<p>微交互用于改善织造操作体验，不能替代游戏的目标、挑战、规则和核心机制。</p>
+
+<h3>案例二：本精读知识库的改版</h3>
+<p>原版网页将理论、案例和知识点分散在不同位置，用户必须反复点击链接。平滑滚动动画也造成了视觉不适。</p>
+<p><strong>用户真实目标：</strong>连续阅读、理解知识、快速查找。</p>
+<p><strong>改进方法：</strong>集中呈现正文，固定目录，取消平滑滚动，减少折叠和跳转，让检索功能服务于阅读，而不是打断阅读。</p>
+<p><strong>设计启示：</strong>技术上能够实现的交互效果，不一定是用户真正需要的效果。</p>
+
+<h2>七、章节总结</h2>
+<div class="summary">
+<p><strong>最重要的三个结论</strong></p>
+<ol>
+<li>局部交互体验能够影响用户对整个产品的评价。</li>
+<li>优秀的微交互源于对真实用户、任务与情境的理解。</li>
+<li>设计细节的目的不是增加效果，而是减少障碍、创造价值。</li>
+</ol>
+</div>
+<p class="meta">资料来源：《微交互：细节设计成就卓越产品》，唐·诺曼推荐序，第Ⅸ—Ⅻ页。</p>
+<div class="tools">
+<button data-done="2">标记推荐序已读</button>
+<button data-page="preface">下一部分：作者前言 →</button>
+</div>
 </section>
-<section id="framework">
- <h2>全书知识框架</h2>
- <div class="grid">
- <div class="panel"><div class="eyebrow">01 理论认知</div>
- <h3>设计微交互</h3>概念、历史、结构、设计理念</div>
- <div class="panel"><div class="eyebrow">02 核心方法</div>
- <h3>触发器、规则、反馈</h3>循环与模式</div>
- <div class="panel"><div class="eyebrow">03 综合实践</div>
- <h3>综合实例</h3>案例、原型、文档与编排</div>
- <div class="panel"><div class="eyebrow">04 评价验证</div>
- <h3>测试微交互</h3>设计测试与评估</div>
- </div>
- <p class="meta">此框架为根据原著目录建立的学习分类。</p>
+
+<section id="book" class="page" hidden>
+<div class="eyebrow">BOOK INFORMATION</div>
+<h1>书籍档案</h1>
+<table>
+<tr><th>书名</th><td>微交互：细节设计成就卓越产品</td></tr>
+<tr><th>英文原名</th><td>Microinteractions: Designing with Details</td></tr>
+<tr><th>作者</th><td>Dan Saffer</td></tr>
+<tr><th>译者</th><td>李松峰</td></tr>
+<tr><th>推荐序</th><td>Don Norman</td></tr>
+<tr><th>出版社</th><td>人民邮电出版社</td></tr>
+<tr><th>丛书</th><td>图灵交互设计丛书</td></tr>
+<tr><th>版本</th><td>2013年11月第1版，2017年3月第7次印刷</td></tr>
+<tr><th>ISBN</th><td>978-7-115-33161-8</td></tr>
+</table>
+<h2>参考文献格式</h2>
+<p>塞弗. 微交互：细节设计成就卓越产品[M]. 李松峰，译. 北京：人民邮电出版社，2013.</p>
+<p class="meta">依据纸质书封面、版权页与目录整理。</p>
 </section>
-<section id="foreword">
- <h2>00 唐·诺曼推荐序</h2>
- <p class="meta">第Ⅸ—Ⅻ页 · 2026.12.22 · 已精读</p>
- <div class="panel">
- <h3>核心研究问题</h3>
- <p>为什么细微的交互体验能够影响用户对整个产品的评价？如何发现并实现有价值的微交互？</p>
- <blockquote>关注细节，就是关注全局。——第Ⅸ页</blockquote>
- <p>推荐序通过软件数据损坏与汽车自动调节两个案例，说明微交互既能减少负面体验，也能创造积极体验。</p>
- <p>发现设计机会需要观察、同理心、情境理解与协作；实现设计则涉及触发、规则、反馈、循环和模式。</p>
- <a href="#cases">原著案例</a> ·
- <a href="#methods">设计方法</a> ·
- <a href="#critical">批判性思考</a>
- </div>
- <div id="cards"></div>
- <div class="panel">
- <h3>章节结论</h3>
- <p>通过研究用户行为、操作情境与具体交互细节，减少使用障碍、创造积极体验，从而改善整体产品体验。</p>
- </div>
+
+<section id="framework" class="page" hidden>
+<h1>全书知识框架</h1>
+<h2>01 理论认知</h2>
+<p>第1章：设计微交互。建立基本概念，理解微交互的历史、结构与设计理念。</p>
+<h2>02 核心方法</h2>
+<p>第2—5章：触发器、规则、反馈、循环与模式。</p>
+<h2>03 综合实践</h2>
+<p>第6章：闹铃移动应用、在线共享播放列表、洗碗机控制面板、原型与文档。</p>
+<h2>04 评价验证</h2>
+<p>附录：测试微交互。</p>
+<p class="meta">依据原著目录建立的学习框架，未读章节不预填理论结论。</p>
 </section>
-<section id="index">
- <h2>知识点索引</h2>
- <div class="tools">
- <select id="filter">
- <option>全部</option><option>设计理论</option>
- <option>设计方法</option><option>理论框架</option>
- <option>收藏</option>
- </select><span id="count" class="meta"></span>
- </div>
- <div class="scroll">
- <table><thead><tr><th>编号</th><th>知识点</th>
- <th>页码</th><th>分类</th></tr></thead>
- <tbody id="rows"></tbody></table>
- </div>
-</section>
-<section id="cases">
- <h2>案例研究库</h2>
- <article id="case1">
- <div class="eyebrow">CASE 01 · 第Ⅸ—Ⅹ页</div>
- <h3>Aperture 图片管理软件</h3>
- <p>电脑死机后，软件提示数据损坏并关闭。帮助文件与官网搜索未解决问题，自动同步也使备份受到影响。诺曼最终通过讨论组找到官方恢复方案，15分钟恢复图片。</p>
- <p><b>问题：</b>系统知道发生了什么，却没有考虑用户接下来需要做什么。</p>
- <p><b>设计分析：</b>系统反馈与用户恢复数据的目标脱节，已有解决方案未进入用户操作路径。</p>
- <p><b>启示：</b>错误反馈应尽可能提供有效的恢复路径。</p>
- <a href="#MI-00-02">关联知识：错误恢复</a>
- </article>
- <article id="case2">
- <div class="eyebrow">CASE 02 · 第Ⅺ页</div>
- <h3>汽车自动调节系统</h3>
- <p>握住车门把手时灯光亮起；进入汽车后座椅、后视镜和收音机按偏好调节；乘客开门时对应座位灯亮起；更换驾驶者后按各自偏好重新设置。</p>
- <p><b>设计价值：</b>减少重复操作，适应用户情境，并带来喜悦、自豪与产品认同。</p>
- <a href="#MI-00-05">关联知识：情感价值</a>
- </article>
- <div class="scroll">
- <table>
- <tr><th>维度</th><th>Aperture</th><th>汽车</th></tr>
- <tr><td>用户目标</td><td>恢复图片</td><td>舒适便捷</td></tr>
- <tr><td>操作成本</td><td>增加</td><td>降低</td></tr>
- <tr><td>情感结果</td><td>挫败、排斥</td><td>喜悦、认同</td></tr>
- </table>
- </div>
-</section>
-<section id="methods">
- <h2>设计方法工具箱</h2>
- <p class="meta">根据推荐序归纳的实践清单，非原著逐字条目。</p>
- <div class="panel" id="checklist"></div>
-</section>
-<section id="critical">
- <h2>批判性思考</h2>
- <p class="meta">个人理论延伸，待正文进一步验证。</p>
- <details open><summary>微交互等于细节设计吗？</summary>
- <p>微交互属于细节设计，但并非所有视觉细节都属于微交互。</p></details>
- <details><summary>微交互等于交互动效吗？</summary>
- <p>动效只是表现手段，微交互更关注交互行为及运行逻辑。</p></details>
- <details><summary>自动化越高越好吗？</summary>
- <p>需要平衡情境判断、用户控制权及实际需求。</p></details>
- <details><summary>反馈越丰富越好吗？</summary>
- <p>应根据错误严重程度、任务与恢复成本选择信息量，避免增加认知负担。</p></details>
- <details><summary>微交互能代替核心功能吗？</summary>
- <p>不能。微交互需要建立在合理的产品定位与核心功能之上。</p></details>
-</section>
-<section id="practice">
- <h2>设计实践转化</h2>
- <div class="panel">
- <h3>定州缂丝像素游戏</h3>
- <p class="meta">个人设计应用建议，非原著案例。</p>
- <table>
- <tr><th>设计场景</th><th>优化方向</th></tr>
- <tr><td>错误纬线</td><td>标记错误区域并解释原因</td></tr>
- <tr><td>织造失败</td><td>保留正确进度，允许撤回</td></tr>
- <tr><td>完成纹样</td><td>结合工艺特征设计反馈</td></tr>
- <tr><td>新手学习</td><td>按当前步骤提供适时引导</td></tr>
- </table>
- <p>微交互优化具体操作体验，不能替代核心游戏机制。</p>
- </div>
-</section>
+
 <div id="pending"></div>
-<section id="notes">
- <h2>个人笔记与备份</h2>
- <textarea id="memo" placeholder="记录疑问、设计灵感与个人理解"></textarea>
- <p id="status" class="meta"></p>
- <div class="tools">
- <button id="export">导出学习数据</button>
- <button id="import">导入学习数据</button>
- <input id="file" type="file" accept=".json" hidden>
- <button onclick="window.print()">打印 / 保存PDF</button>
- </div>
- <p class="meta">个人笔记、收藏及进度保存在当前浏览器，建议定期备份。</p>
+
+<section id="index" class="page" hidden>
+<h1>知识点索引</h1>
+<div class="tools">
+<select id="filter">
+<option>全部</option>
+<option>设计理论</option>
+<option>设计方法</option>
+<option>理论框架</option>
+</select>
+<span id="count" class="meta"></span>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>知识点</th><th>页码</th><th>分类</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
 </section>
-<footer>原著依据：纸质书阅读资料。知识编号与分析框架为个人学习整理所设。未读章节不预填理论结论。</footer>
+
+<section id="favorites" class="page" hidden>
+<h1>我的收藏</h1>
+<div id="savedList"></div>
+</section>
+
+<section id="tasks" class="page" hidden>
+<h1>阅读任务</h1>
+<div id="taskList"></div>
+</section>
+
+<section id="notes" class="page" hidden>
+<h1>个人笔记与备份</h1>
+<p>记录阅读疑问、个人理解与设计灵感。</p>
+<textarea id="memo" placeholder="在这里记录你的想法……"></textarea>
+<p id="status" class="meta"></p>
+<div class="tools">
+<button id="export">导出学习数据</button>
+<button id="import">导入学习数据</button>
+<input id="file" type="file" accept=".json" hidden>
+<button onclick="window.print()">打印 / 保存PDF</button>
+</div>
+<p class="meta">个人笔记、收藏和进度保存在当前浏览器，不会自动跨设备同步。</p>
+</section>
+
+<footer>《微交互》个人精读知识库 · V2.0<br>
+原著观点、学习归纳与个人实践分析分别标注。</footer>
+</div>
 </main>
+
 <script>
 const data=[
 {
- id:"MI-00-01",title:"细节与整体体验",page:"Ⅸ—Ⅹ",
- type:"设计理论",tags:"细节设计 整体体验 产品价值",
- source:"关注细节，就是关注全局。",
- content:"局部体验影响整体产品评价，即使整体方向正确，细节处理不当也可能导致失败。",
- method:"同时审视核心功能与每次具体操作。",
- link:"case1"
+id:"MI-00-01",
+title:"细节与整体体验",
+page:"Ⅸ—Ⅹ",
+type:"设计理论",
+tags:"细节设计 整体体验 产品价值",
+source:"推荐序指出，整体设计方向正确，并不意味着具体使用体验一定优秀。",
+content:"用户通过一次次具体操作形成对产品的认识。局部交互处理不当，可能破坏整个产品的体验。",
+method:"评价产品时，既要检查整体功能和定位，也要检查每一次具体操作是否顺畅。"
 },
 {
- id:"MI-00-02",title:"错误恢复",page:"Ⅸ—Ⅹ",
- type:"设计方法",tags:"错误恢复 信息反馈 用户目标",
- source:"Aperture 数据损坏后仅提示错误并关闭。",
- content:"反馈应考虑用户真实目标与后续行动，而不仅是系统状态。",
- method:"按情况提供原因说明、恢复入口或帮助渠道。",
- link:"case1"
+id:"MI-00-02",
+title:"错误恢复与用户目标",
+page:"Ⅸ—Ⅹ",
+type:"设计方法",
+tags:"错误恢复 信息反馈 用户目标 Aperture",
+source:"诺曼使用 Aperture 图片管理软件时遭遇数据损坏，软件提示错误后直接关闭。",
+content:"系统知道发生了什么，却没有解决用户真正关心的问题：怎样找回自己的图片。错误提示不能只站在系统角度，还应考虑用户接下来的行动。",
+caseTitle:"原著案例：Aperture 图片管理软件",
+caseText:"电脑死机后，诺曼重新启动软件，收到数据损坏提示，随后程序关闭。帮助文件和官网搜索未能直接解决问题，自动同步还使另一台电脑的备份受到影响。最终，他通过讨论组找到苹果官方恢复方案，用约15分钟恢复图片。",
+analysis:"产品已经存在解决方案，却没有将它提供给正在遭遇错误的用户。问题不只是技术故障，也是反馈与恢复流程之间的断裂。",
+method:"在适当的情况下提供错误原因、恢复入口、下一步操作或帮助渠道。"
 },
 {
- id:"MI-00-03",title:"发现微交互机会",page:"Ⅹ—Ⅺ",
- type:"设计方法",tags:"行为观察 用户研究 设计机会",
- source:"每个人自己的观察体悟是发现新的微交互机会的源泉。",
- content:"从真实行为、目标、步骤及环境发现设计机会。",
- method:"先观察问题，再设计交互。",
- link:"MI-00-04"
+id:"MI-00-03",
+title:"从观察中发现微交互机会",
+page:"Ⅹ—Ⅺ",
+type:"设计方法",
+tags:"行为观察 用户研究 设计机会",
+source:"推荐序强调观察他人的交互行为，以及反思自己的交互习惯。",
+content:"设计机会通常隐藏在用户的停顿、犹豫、重复操作和挫败体验中。设计师需要从真实行为出发，而不是先设想一个炫目的交互效果。",
+method:"先观察行为、识别问题，再确定需要怎样的交互设计。"
 },
 {
- id:"MI-00-04",title:"同理心与情境理解",page:"Ⅺ",
- type:"设计理论",tags:"同理心 情境设计 以人为本",
- source:"推荐序强调理解最终用户、目标、步骤与操作环境。",
- content:"不同情境下同一操作可能具有不同需求。",
- method:"结合用户、任务和环境进行设计，并考虑跨部门协作。",
- link:"case2"
+id:"MI-00-04",
+title:"同理心与情境理解",
+page:"Ⅺ",
+type:"设计理论",
+tags:"同理心 情境设计 以人为本 跨部门协作",
+source:"推荐序强调理解最终用户的目标、操作步骤与使用环境。",
+content:"同一个操作在不同情境下可能对应不同需求。设计师需要理解用户是谁、想做什么、正在什么环境中操作。",
+method:"结合用户、任务、环境进行分析；必要时协调不同功能和开发团队。"
 },
 {
- id:"MI-00-05",title:"微交互的情感价值",page:"Ⅺ",
- type:"设计理论",tags:"情感化设计 个性化 自动化",
- source:"汽车根据使用情境及用户偏好自动调节。",
- content:"微交互既降低操作成本，也能创造喜悦、自豪与认同。",
- method:"在可用性基础上关注情感体验。",
- link:"case2"
+id:"MI-00-05",
+title:"微交互的情感价值",
+page:"Ⅺ",
+type:"设计理论",
+tags:"情感化设计 个性化 自动化 汽车",
+source:"诺曼通过汽车自动调节系统说明微交互能够带来的积极情感体验。",
+content:"优秀的微交互不仅可以降低操作成本，还可能使用户感受到便利、愉悦和产品认同。",
+caseTitle:"原著案例：汽车自动调节系统",
+caseText:"握住车门把手时灯光亮起；进入汽车后，座椅、后视镜和收音机根据偏好自动调整。乘客开门时，对应座位的灯光亮起。更换驾驶者后，汽车按各自偏好重新设置。",
+analysis:"这些操作原本可以手动完成，但合理的自动化减少了重复劳动，使产品更贴合用户的具体需求。",
+method:"在满足可用性的基础上关注情感体验，同时避免不必要或不可控的自动化。"
 },
 {
- id:"MI-00-06",title:"微交互的实现要素",page:"Ⅺ",
- type:"理论框架",tags:"触发器 规则 反馈 循环 模式",
- source:"推荐序提到触发、规则、反馈、循环和模式。",
- content:"微交互不是单一视觉效果，而涉及运行逻辑。",
- method:"考虑如何开始、运行、感知结果及随时间变化。",
- link:"framework"
+id:"MI-00-06",
+title:"微交互的实现要素",
+page:"Ⅺ",
+type:"理论框架",
+tags:"触发器 规则 反馈 循环 模式",
+source:"推荐序提及触发、规则、反馈、循环和模式等实现问题。",
+content:"微交互并不是单一的视觉效果，而是一套具有开始条件、运行逻辑、反馈机制和时间变化的交互行为。",
+method:"设计时考虑交互如何开始、如何运行、如何让用户理解结果，以及如何随时间或情境变化。具体定义留待正文精读。"
 }
 ];
+
 const chapters=[
 ["book","书籍档案与版本确认"],
 ["framework","全书知识框架"],
@@ -332,6 +436,7 @@ const chapters=[
 ["appendix","附录 测试微交互"],
 ["summary","全书总结"]
 ];
+
 const methods=[
 "观察真实用户行为",
 "明确用户目标与步骤",
@@ -341,148 +446,250 @@ const methods=[
 "考虑情感体验",
 "协调功能与技术之间的关系"
 ];
+
 const $=id=>document.getElementById(id);
-let state={done:[0,1,2],saved:[],checks:[],memo:"",dark:false,size:16};
+const key="micro-notes-v1";
+let state={
+done:[0,1,2],saved:[],checks:[],
+memo:"",dark:false,size:16
+};
+
+function normalize(s){
+return {
+done:Array.isArray(s.done)?[...new Set(s.done.filter(x=>Number.isInteger(x)&&x>=0&&x<chapters.length))]:[0,1,2],
+saved:Array.isArray(s.saved)?[...new Set(s.saved.filter(x=>data.some(d=>d.id===x)))]:[],
+checks:Array.isArray(s.checks)?[...new Set(s.checks.filter(x=>Number.isInteger(x)&&x>=0&&x<methods.length))]:[],
+memo:typeof s.memo==="string"?s.memo:"",
+dark:!!s.dark,
+size:[16,18,20].includes(s.size)?s.size:16
+};
+}
 try{
- Object.assign(state,JSON.parse(localStorage.getItem("micro-notes-v1")||"{}"));
+state=normalize(JSON.parse(localStorage.getItem(key)||"{}"));
 }catch(e){}
+
 function persist(){
- try{
- localStorage.setItem("micro-notes-v1",JSON.stringify(state));
- $("status").textContent="学习数据已保存至当前浏览器。";
- }catch(e){
- $("status").textContent="无法本地保存，请导出备份。";
- }
+try{
+localStorage.setItem(key,JSON.stringify(state));
+$("status").textContent="学习数据已保存。";
+}catch(e){
+$("status").textContent="本地保存失败，请导出备份。";
 }
+}
+
 function progress(){
- $("progressText").textContent=
- state.done.length+"/"+chapters.length+" 项 · "+
- Math.round(state.done.length/chapters.length*100)+"%";
- $("bar").style.width=state.done.length/chapters.length*100+"%";
+$("progressText").textContent=
+state.done.length+"/"+chapters.length+" 项学习任务";
+$("bar").style.width=state.done.length/chapters.length*100+"%";
 }
+
+function appearance(){
+document.body.classList.toggle("dark",state.dark);
+document.documentElement.style.setProperty("--size",(state.size+1)+"px");
+}
+
+function card(d,i){
+return `<article class="knowledge" id="${d.id}">
+<p class="meta">${d.id} · 原著第${d.page}页 · ${d.type}</p>
+<h3><span class="number">${String(i+1).padStart(2,"0")}</span>${d.title}</h3>
+<p><strong>原著依据：</strong>${d.source}</p>
+<p><strong>知识点解释：</strong>${d.content}</p>
+${d.caseTitle?`<div class="case">
+<h4>${d.caseTitle}</h4>
+<p>${d.caseText}</p>
+<p><strong>案例分析：</strong>${d.analysis}</p>
+</div>`:""}
+<p><strong>设计启示：</strong>${d.method}</p>
+<div class="tools">
+<button data-star="${d.id}">${state.saved.includes(d.id)?"★ 已收藏":"☆ 收藏"}</button>
+<button data-copy="${d.id}">复制知识点及出处</button>
+</div>
+</article>`;
+}
+
 function render(){
- document.body.classList.toggle("dark",state.dark);
- document.documentElement.style.setProperty("--size",state.size+"px");
- $("memo").value=state.memo;
- progress();
- $("tasks").innerHTML=chapters.map((x,i)=>
- `<div><label><input type="checkbox" data-task="${i}"
- ${state.done.includes(i)?"checked":""}> ${x[1]}</label></div>`
- ).join("");
- $("checklist").innerHTML=methods.map((x,i)=>
- `<div><label><input type="checkbox" data-check="${i}"
- ${state.checks.includes(i)?"checked":""}> ${x}</label></div>`
- ).join("");
- $("cards").innerHTML=data.map(d=>`
- <article id="${d.id}">
- <div class="tools"><span class="meta">${d.id} · P.${d.page} · ${d.type}</span>
- <button data-star="${d.id}">${state.saved.includes(d.id)?"★ 已收藏":"☆ 收藏"}</button></div>
- <h3>${d.title}</h3>
- <p><b>原著依据：</b>${d.source}</p>
- <p><b>知识点解释：</b>${d.content}</p>
- <details><summary>设计启示与关联知识</summary>
- <p>${d.method}</p><a href="#${d.link}">查看关联内容 →</a></details>
- <p>${d.tags.split(" ").map(t=>`<a class="tag" href="#index" data-tag="${t}">${t}</a>`).join("")}</p>
- <button data-copy="${d.id}">复制知识点及出处</button>
- </article>`).join("");
- $("pending").innerHTML=chapters.slice(3).map(x=>
- `<section id="${x[0]}"><h2>${x[1]}</h2>
- <details><summary>待精读</summary>
- <p>阅读原著后增量更新。</p></details></section>`
- ).join("");
- filter();
+appearance();
+progress();
+$("memo").value=state.memo;
+$("knowledge").innerHTML=data.map(card).join("");
+$("pending").innerHTML=chapters.slice(3).map(x=>
+`<section id="${x[0]}" class="page" hidden>
+<div class="eyebrow">READING NOTES</div>
+<h1>${x[1]}</h1>
+<p class="meta">待精读</p>
+<p>完成原著阅读后，将按照统一的精读笔记结构更新本章内容。</p>
+</section>`).join("");
+
+$("taskList").innerHTML=chapters.map((x,i)=>
+`<p><label><input type="checkbox" data-task="${i}" ${state.done.includes(i)?"checked":""}> ${x[1]}</label></p>`).join("");
+
+$("checklist").innerHTML=methods.map((x,i)=>
+`<p><label><input type="checkbox" data-check="${i}" ${state.checks.includes(i)?"checked":""}> ${x}</label></p>`).join("");
+
+renderIndex();
+renderSaved();
 }
-function filter(){
- let q=$("search").value.trim().toLowerCase();
- let f=$("filter").value;
- let matches=data.filter(d=>
- Object.values(d).join(" ").toLowerCase().includes(q)&&
- (f==="全部"||(f==="收藏"?state.saved.includes(d.id):d.type===f)));
- $("rows").innerHTML=matches.map(d=>
- `<tr><td>${d.id}</td><td><a href="#${d.id}">${d.title}</a></td>
- <td>${d.page}</td><td>${d.type}</td></tr>`
- ).join("");
- $("count").textContent=matches.length+" 个知识点";
- $("results").hidden=!q;
- if(q){
- let sections=["book","framework","foreword","cases","methods","critical","practice"];
- let extra=sections.filter(id=>$(id).textContent.toLowerCase().includes(q));
- $("results").innerHTML="<h3>全局搜索结果</h3>"+
- matches.map(d=>`<p><a href="#${d.id}">${d.title} · ${d.page}</a></p>`).join("")+
- extra.map(id=>`<p><a href="#${id}">${$(id).querySelector("h2").textContent}</a></p>`).join("")+
- (!matches.length&&!extra.length?"<p>暂无匹配内容。</p>":"");
- }
+
+function renderIndex(){
+const f=$("filter").value;
+const matches=data.filter(d=>f==="全部"||d.type===f);
+$("rows").innerHTML=matches.map(d=>
+`<tr><td><a href="#${d.id}">${d.title}</a></td>
+<td>${d.page}</td><td>${d.type}</td></tr>`).join("");
+$("count").textContent=matches.length+" 个知识点";
 }
-document.addEventListener("change",e=>{
- for(let [attr,key] of [["task","done"],["check","checks"]]){
- if(e.target.dataset[attr]!==undefined){
- let i=Number(e.target.dataset[attr]);
- state[key]=e.target.checked?
- [...new Set([...state[key],i])]:state[key].filter(x=>x!==i);
- persist();progress();
- }
- }
+
+function renderSaved(){
+const matches=data.filter(d=>state.saved.includes(d.id));
+$("savedList").innerHTML=matches.length?matches.map(d=>
+`<article class="knowledge">
+<h3>${d.title}</h3>
+<p class="meta">原著第${d.page}页</p>
+<p>${d.content}</p>
+<p>${d.method}</p>
+<a href="#${d.id}">查看完整知识点</a>
+<button data-star="${d.id}">取消收藏</button>
+</article>`).join(""):"<p>暂无收藏的知识点。</p>";
+}
+
+let current="foreword";
+const aliases={
+home:"foreword",cases:"foreword",
+methods:"foreword",critical:"foreword",
+practice:"foreword"
+};
+
+function show(id,scroll=true){
+id=aliases[id]||id;
+const target=$(id);
+const page=target?.classList.contains("page")?target:
+target?.closest(".page")||$("foreword");
+current=page.id;
+document.querySelectorAll(".page").forEach(p=>{
+p.hidden=p!==page;
 });
+$("results").hidden=true;
+document.querySelectorAll("aside a").forEach(a=>{
+a.classList.toggle("active",a.getAttribute("href")==="#"+current);
+});
+$("sidebar").classList.remove("open");
+if(scroll){
+if(target&&target!==page){
+target.scrollIntoView({behavior:"auto",block:"start"});
+}else{
+window.scrollTo({top:0,behavior:"auto"});
+}
+}
+}
+
+function navigate(id){
+if(location.hash==="#"+id)show(id);
+else location.hash=id;
+}
+
+window.addEventListener("hashchange",()=>{
+$("search").value="";
+show(location.hash.slice(1)||"foreword");
+});
+
+function search(){
+const q=$("search").value.trim().toLowerCase();
+if(!q){show(current,false);return;}
+const matches=data.filter(d=>Object.values(d).join(" ").toLowerCase().includes(q));
+document.querySelectorAll(".page").forEach(p=>p.hidden=true);
+$("results").hidden=false;
+$("resultList").innerHTML=matches.length?matches.map(d=>
+`<article class="knowledge">
+<h3>${d.title}</h3>
+<p class="meta">原著第${d.page}页 · ${d.type}</p>
+<p>${d.content}</p>
+<p><strong>设计启示：</strong>${d.method}</p>
+<a href="#${d.id}">查看完整内容</a>
+</article>`).join(""):"<p>暂无匹配知识点，请尝试其他关键词。</p>";
+}
+
 document.addEventListener("click",async e=>{
- let b=e.target.closest("[data-star],[data-copy],[data-tag]");
- if(!b)return;
- if(b.dataset.star){
- let id=b.dataset.star;
- state.saved=state.saved.includes(id)?
- state.saved.filter(x=>x!==id):[...state.saved,id];
- b.textContent=state.saved.includes(id)?"★ 已收藏":"☆ 收藏";
- persist();filter();
- }
- if(b.dataset.tag){
- $("search").value=b.dataset.tag;
- $("filter").value="全部";filter();
- }
- if(b.dataset.copy){
- let d=data.find(x=>x.id===b.dataset.copy);
- let text=d.id+" "+d.title+"\n"+d.content+
- "\n出处：《微交互》唐·诺曼推荐序，第"+d.page+"页。";
- try{await navigator.clipboard.writeText(text);b.textContent="已复制";}
- catch(e){prompt("请复制以下内容",text);}
- }
+const b=e.target.closest("[data-star],[data-copy],[data-page],[data-done]");
+if(!b)return;
+if(b.dataset.star){
+const id=b.dataset.star;
+state.saved=state.saved.includes(id)?
+state.saved.filter(x=>x!==id):[...state.saved,id];
+document.querySelectorAll("#knowledge [data-star]").forEach(x=>{
+x.textContent=state.saved.includes(x.dataset.star)?"★ 已收藏":"☆ 收藏";
 });
-$("search").oninput=filter;
-$("filter").onchange=filter;
-$("memo").oninput=()=>{state.memo=$("memo").value;persist()};
+persist();renderSaved();
+}
+if(b.dataset.copy){
+const d=data.find(x=>x.id===b.dataset.copy);
+const text=d.title+"\n"+d.content+"\n设计启示："+d.method+
+"\n出处：《微交互》唐·诺曼推荐序，第"+d.page+"页。";
+try{
+await navigator.clipboard.writeText(text);
+b.textContent="已复制";
+}catch(e){prompt("请复制以下内容",text);}
+}
+if(b.dataset.page)navigate(b.dataset.page);
+if(b.dataset.done!==undefined){
+const i=Number(b.dataset.done);
+state.done=[...new Set([...state.done,i])];
+persist();progress();
+document.querySelectorAll("[data-task]").forEach(x=>{
+x.checked=state.done.includes(Number(x.dataset.task));
+});
+b.textContent="已完成阅读";
+}
+});
+
+document.addEventListener("change",e=>{
+for(const [attr,k] of [["task","done"],["check","checks"]]){
+if(e.target.dataset[attr]!==undefined){
+const i=Number(e.target.dataset[attr]);
+state[k]=e.target.checked?
+[...new Set([...state[k],i])]:state[k].filter(x=>x!==i);
+persist();progress();
+}
+}
+});
+
+$("search").oninput=search;
+$("clearSearch").onclick=()=>{
+$("search").value="";show(current);
+};
+$("filter").onchange=renderIndex;
+$("menu").onclick=()=>$("sidebar").classList.toggle("open");
 $("theme").onclick=()=>{
- state.dark=!state.dark;
- document.body.classList.toggle("dark",state.dark);persist();
+state.dark=!state.dark;appearance();persist();
 };
 $("font").onclick=()=>{
- state.size=state.size>=20?16:state.size+2;
- document.documentElement.style.setProperty("--size",state.size+"px");
- persist();
+state.size=state.size>=20?16:state.size+2;
+appearance();persist();
+};
+$("memo").oninput=()=>{
+state.memo=$("memo").value;persist();
 };
 $("export").onclick=()=>{
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],
- {type:"application/json"}));
- a.download="microinteractions-backup.json";
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+const a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+a.download="microinteractions-backup.json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("import").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
- try{
- let s=JSON.parse(await $("file").files[0].text());
- if(!Array.isArray(s.done)||!Array.isArray(s.saved)||
- !Array.isArray(s.checks)||typeof s.memo!=="string")throw Error();
- if(!confirm("导入将覆盖当前学习数据，是否继续？"))return;
- state={
- done:s.done.filter(x=>Number.isInteger(x)&&x>=0&&x<chapters.length),
- saved:s.saved.filter(x=>data.some(d=>d.id===x)),
- checks:s.checks.filter(x=>Number.isInteger(x)&&x>=0&&x<methods.length),
- memo:s.memo,dark:!!s.dark,
- size:[16,18,20].includes(s.size)?s.size:16
- };
- persist();render();
- }catch(e){alert("无法导入，请检查备份文件格式。")}
- finally{$("file").value="";}
+try{
+const s=JSON.parse(await $("file").files[0].text());
+if(!Array.isArray(s.done)||!Array.isArray(s.saved)||
+!Array.isArray(s.checks)||typeof s.memo!=="string")throw Error();
+if(!confirm("导入将覆盖当前学习数据，是否继续？"))return;
+state=normalize(s);
+persist();render();show(current,false);
+}catch(e){alert("无法导入，请检查备份格式。");}
+finally{$("file").value="";}
 };
+
 render();
+show(location.hash.slice(1)||"foreword");
 </script>
 </body>
 </html>
