@@ -691,5 +691,296 @@ finally{$("file").value="";}
 render();
 show(location.hash.slice(1)||"foreword");
 </script>
+
+<!-- V3.0 知识库折叠阅读功能 -->
+<style>
+html {
+    scroll-behavior: auto !important;
+    overflow-anchor: none;
+}
+
+body {
+    overflow-anchor: none;
+}
+
+.study-fold,
+.study-fold * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.study-fold {
+    margin: 14px 0;
+    border: 1px solid var(--line, #aaa);
+    border-radius: 8px;
+}
+
+.study-fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    background: rgba(130, 120, 160, .08);
+    border-radius: 8px;
+}
+
+.study-fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+.study-fold > summary::before {
+    content: "▸";
+    color: var(--accent, #9584bd);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.study-fold[open] > summary::before {
+    content: "▾";
+}
+
+.study-fold > summary:hover {
+    background: rgba(130, 120, 160, .16);
+}
+
+.study-fold-content {
+    padding: 16px 20px;
+}
+
+.study-fold .study-fold {
+    margin: 10px 0;
+}
+
+.study-fold .study-fold > summary {
+    font-size: .95em;
+    background: transparent;
+}
+
+.study-fold summary :is(h2,h3,h4,h5) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: inherit;
+}
+
+.study-fold-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0;
+    padding: 12px 0;
+}
+
+.study-fold-toolbar button {
+    font: inherit;
+    font-size: 14px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--line, #999);
+    border-radius: 6px;
+    padding: 7px 14px;
+    cursor: pointer;
+}
+
+.study-fold-toolbar button:hover {
+    background: rgba(130,120,160,.15);
+}
+
+.study-fold-toolbar span {
+    font-size: 12px;
+    opacity: .65;
+}
+
+@media (max-width: 768px) {
+    .study-fold-content {
+        padding: 12px;
+    }
+
+    .study-fold > summary {
+        padding: 12px;
+    }
+}
+</style>
+
+<script>
+(function () {
+    function initStudyFolds() {
+        if (document.querySelector(".study-fold-toolbar")) {
+            return;
+        }
+
+        const root =
+            document.querySelector("main") ||
+            document.querySelector("article") ||
+            document.querySelector("#content") ||
+            document.querySelector(".content");
+
+        if (!root) {
+            console.warn("未找到正文容器，未修改原页面。");
+            return;
+        }
+
+        const headings = Array.from(
+            root.querySelectorAll("h2, h3, h4")
+        ).filter(h =>
+            !h.closest(
+                "nav, aside, header, footer, details"
+            )
+        );
+
+        if (!headings.length) return;
+
+        const level = h => Number(h.tagName.slice(1));
+
+        // 从最深层知识点开始建立折叠结构
+        headings.reverse().forEach((heading, index) => {
+            const parent = heading.parentNode;
+            if (!parent) return;
+
+            const currentLevel = level(heading);
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            const content = document.createElement("div");
+
+            details.className = "study-fold";
+            content.className = "study-fold-content";
+            details.dataset.headingLevel = currentLevel;
+
+            const key = "study-v3:" +
+                location.pathname + ":" +
+                heading.textContent.trim() + ":" + index;
+
+            const nodes = [];
+            let next = heading.nextSibling;
+
+            while (next) {
+                if (next.nodeType === 1) {
+                    if (/^H[1-6]$/.test(next.tagName) &&
+                        level(next) <= currentLevel) {
+                        break;
+                    }
+
+                    if (next.classList.contains("study-fold") &&
+                        Number(next.dataset.headingLevel)
+                            <= currentLevel) {
+                        break;
+                    }
+                }
+
+                nodes.push(next);
+                next = next.nextSibling;
+            }
+
+            if (!nodes.some(n =>
+                n.nodeType === 1 ||
+                n.textContent.trim()
+            )) return;
+
+            parent.insertBefore(details, heading);
+            summary.appendChild(heading);
+            details.appendChild(summary);
+            details.appendChild(content);
+
+            nodes.forEach(node => content.appendChild(node));
+
+            // 默认展开一级模块，收起具体知识点
+            details.open = currentLevel === 2;
+
+            try {
+                const saved = localStorage.getItem(key);
+                if (saved !== null) {
+                    details.open = saved === "1";
+                }
+            } catch (e) {}
+
+            details.addEventListener("toggle", () => {
+                try {
+                    localStorage.setItem(
+                        key,
+                        details.open ? "1" : "0"
+                    );
+                } catch (e) {}
+            });
+        });
+
+        // 阅读控制工具栏
+        const toolbar = document.createElement("div");
+        toolbar.className = "study-fold-toolbar";
+
+        function createButton(label, action) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = label;
+            button.addEventListener("click", action);
+            toolbar.appendChild(button);
+        }
+
+        createButton("查看知识框架", () => {
+            root.querySelectorAll(".study-fold").forEach(d => {
+                d.open = Number(d.dataset.headingLevel) === 2;
+            });
+        });
+
+        createButton("全部展开", () => {
+            root.querySelectorAll(".study-fold").forEach(d => {
+                d.open = true;
+            });
+        });
+
+        createButton("全部收起", () => {
+            root.querySelectorAll(".study-fold").forEach(d => {
+                d.open = false;
+            });
+        });
+
+        const hint = document.createElement("span");
+        hint.textContent = "点击标题即可展开或收起知识点";
+        toolbar.appendChild(hint);
+
+        root.insertBefore(toolbar, root.firstChild);
+
+        // 点击原有目录链接时，展开目标所在的折叠模块
+        document.addEventListener("click", event => {
+            const link = event.target.closest("a[href^='#']");
+            if (!link) return;
+
+            let target;
+            try {
+                target = document.getElementById(
+                    decodeURIComponent(
+                        link.getAttribute("href").slice(1)
+                    )
+                );
+            } catch (e) {
+                return;
+            }
+
+            if (!target) return;
+
+            let parent = target.parentElement;
+            while (parent) {
+                if (parent.tagName === "DETAILS") {
+                    parent.open = true;
+                }
+                parent = parent.parentElement;
+            }
+        }, true);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded", initStudyFolds
+        );
+    } else {
+        initStudyFolds();
+    }
+})();
+</script>
+<!-- V3.0 功能结束 -->
+
 </body>
 </html>
